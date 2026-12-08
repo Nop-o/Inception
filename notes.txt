@@ -1,0 +1,13 @@
+name:
+inception_docker
+password:
+inceptionp1ass0word
+
+
+hostname:
+inception
+domain:
+myguest.virtualbox.org
+
+
+cp inception ~/sgoinfre/ -r
