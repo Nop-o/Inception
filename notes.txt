@@ -1,7 +1,7 @@
 name:
 inception_docker
 password:
-inceptionp1ass0word
+pass123
 
 
 hostname:
@@ -11,3 +11,4 @@ myguest.virtualbox.org
 
 
 cp inception ~/sgoinfre/ -r
+ssh -p 4242 inception_docker@127.0.0.1

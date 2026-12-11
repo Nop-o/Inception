@@ -28,9 +28,54 @@ docker stop <container name>
 # destroy a stopped container
 docker rm <container name>
 
-# exec a command in a container
+# exec a processor to a running container
 docker exec <container name> <command>
+
+# create an image
+docker build -t <build context dir> (-f)
+
+# see the image logs
+docker history <image>
 ```
+Everything before the image name is for docker, the rest is for the launched program
+
+Which deamon answer my request ? :
+docker context show
+docker context inspect --format '{{.Endpoints.docker.Host}}'
+
+
+runtime:
+Composé de 3 couches:
+- dockerd + CLI: reçoit les commandes
+- containerd: le daemon qui gère les conteneurs et appèle le daemon bas niveau
+- runc: le second dameon qui communique avec le noyau et démarre les processeurs
+
+image:
+Composé de 2 éléments:
+- couches: ensemble de fichiers ajoutés ou modifiés par rapport à la précédente. Elles sont empilés.
+- config: variables d'environnement, commande par défaut, utilisateur,  labels et des paires clé-valeur de métadonnées
+
+
+Docker contructer: Buildkit
+.dockerignore: à la racine du projet
+
+Dockerfile creation (5 steps):
+- From: select the image base (alpine:3.24.3 hash -> minimal system)
+ex: FROM alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+
+- WORKDIR: create the work dir and goes inside
+ex: WORKDIR /app
+
+- RUN: execute a command during the construction and 
+ex: RUN apk add --no-cache python3
+
+- COPY: add extra files or dir for the build for more context. FIrst is source and second destination
+ex: COPY . .
+
+- CMD: register the default docker run command (can be replaced during )
+ex: CMD ["python3", "bulletin.py"]
+
+
 
 <!--
 --rm: delete container when pid 1 stops
