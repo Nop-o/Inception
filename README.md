@@ -7,7 +7,7 @@
 If the user is not in the ``docker`` group, add ``sudo`` before each commands.
 
 ``` bash
-# 
+# launch/handle multiple containers
 docker compose
 
 # list all running processor, add -a to show all container 
@@ -36,12 +36,32 @@ docker build -t <build context dir> (-f)
 
 # see the image logs
 docker history <image>
+
+# inspect a container
+docker container inspect <container name>
+
+# get which program is PID 1
+docker exec <container> cat /proc/1/comm
+
+# get container ports
+docker port <container name>
+
+# get files changed (A: added, C: changed, D: deleted)
+docker diff <container name>
+
+# copy a file or a dir
+docker cp <container name>:<source path> <dest path>
+
+# verify copy
+docker exec <container name> cat <source path> | diff - <dest path>
 ```
 Everything before the image name is for docker, the rest is for the launched program
 
 Which deamon answer my request ? :
 docker context show
 docker context inspect --format '{{.Endpoints.docker.Host}}'
+
+container status: created, running, paused, exited, restarting, removing and dead.
 
 
 runtime:
@@ -57,6 +77,7 @@ Composé de 2 éléments:
 
 
 Docker contructer: Buildkit
+garder en cache les dépendences: RUN --mount=type=cache,target=<dir>
 .dockerignore: à la racine du projet
 
 Dockerfile creation (5 steps):
